@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/dynamodb-table/v0.0.1"
+  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/dynamodb-table/v0.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -42,8 +42,11 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_name"></a> [name](#input\_name) | [REQUIRED] Nome da tabela a ser criada no DynamoDB | `string` | n/a | yes |
+| <a name="input_hash_key"></a> [hash\_key](#input\_hash\_key) | Nome de atributo a ser utilizado como chave primária (hash key) da tabela | `string` | n/a | yes |
+| <a name="input_name"></a> [name](#input\_name) | Nome da tabela a ser criada no DynamoDB | `string` | n/a | yes |
+| <a name="input_attributes"></a> [attributes](#input\_attributes) | Lista de maps contendo informações sobre os atributos da tabela. Todos os índices definidos para a tabela (hash key e range key) devem, obrigatoriamente, estarem contidos como elementos dessa lista de atributos. | `list(map(string))` | `[]` | no |
 | <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Tipo de cobrança associada ao consumo dos itens da tabela criada | `string` | `"PAY_PER_REQUEST"` | no |
+| <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Nome de atributo a ser utilizado como segunda parte da chave secundária (range key) da tabela | `string` | `null` | no |
 
 ## Outputs
 
@@ -52,6 +55,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.1.0` (2025-02-19)
+
+- [PR #2](https://github.com/ThiagoPanini/tf-modules-showcase/pull/2) - feat: primeira versão básica e funcional para criação de tabelas no DynamoDB
+- feat: incluindo bloco dynamic para definição de atributos da tabela
 
 ## `v0.0.1` (2025-02-18)
 
