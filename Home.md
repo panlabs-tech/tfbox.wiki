@@ -7,7 +7,8 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [aws/dynamodb-table](/ThiagoPanini/tf-modules-showcase/wiki/aws∕dynamodb‒table) | v0.1.0 |
+| [aws/dynamodb-table](/ThiagoPanini/tf-modules-showcase/wiki/aws∕dynamodb‒table) | v0.1.1 |
+| [aws/iam-role](/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role) | v0.0.1 |
 
 ## How to Use
 
