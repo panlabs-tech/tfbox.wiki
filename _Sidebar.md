@@ -27,6 +27,7 @@
         <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role#v010-2025-03-04">v0.1.0 (2025-03-04)</a></li>
             <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role#v001-2025-03-03">v0.0.1 (2025-03-03)</a></li>
           </ul>
         </li>
