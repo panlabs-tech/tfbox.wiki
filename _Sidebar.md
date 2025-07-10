@@ -34,4 +34,32 @@
       </ul>
     </details>
   </li>
+  <li>
+    <details>
+      <summary><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function"><b>aws/lambda-function</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function#v001-2025-07-10">v0.0.1 (2025-07-10)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer"><b>aws/lambda-layer</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer#v001-2025-07-10">v0.0.1 (2025-07-10)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
 </ul>
