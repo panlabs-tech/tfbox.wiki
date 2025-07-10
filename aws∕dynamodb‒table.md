@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/dynamodb-table/v0.1.1"
+  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/dynamodb-table/v0.1.2"
 
   # See inputs below for additional required parameters
 }
@@ -42,11 +42,11 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_hash_key"></a> [hash\_key](#input\_hash\_key) | Nome de atributo a ser utilizado como chave primária (hash key) da tabela | `string` | n/a | yes |
-| <a name="input_name"></a> [name](#input\_name) | Nome da tabela a ser criada no DynamoDB | `string` | n/a | yes |
-| <a name="input_attributes"></a> [attributes](#input\_attributes) | Informações sobre os atributos utilizados em index (hash e range key) da tabela no formato [{'name': 'field\_name', 'type': 'field\_type'}]. Todos os índices definidos para a tabela (hash key e range key) devem, obrigatoriamente, estarem contidos como elementos dessa lista de atributos. | `list(map(string))` | `[]` | no |
-| <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Tipo de cobrança associada ao consumo dos itens da tabela criada | `string` | `"PAY_PER_REQUEST"` | no |
-| <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Nome de atributo a ser utilizado como segunda parte da chave secundária (range key) da tabela | `string` | `null` | no |
+| <a name="input_hash_key"></a> [hash\_key](#input\_hash\_key) | Attribute name to be used as primary key (hash key) of the table | `string` | n/a | yes |
+| <a name="input_name"></a> [name](#input\_name) | Name of the table to be created in DynamoDB | `string` | n/a | yes |
+| <a name="input_attributes"></a> [attributes](#input\_attributes) | Information about attributes used in index (hash and range key) of the table in the format [{'name': 'field\_name', 'type': 'field\_type'}]. All indexes defined for the table (hash key and range key) must mandatorily be contained as elements of this attribute list. | `list(map(string))` | `[]` | no |
+| <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Type of billing associated with consumption of items from the created table | `string` | `"PAY_PER_REQUEST"` | no |
+| <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Attribute name to be used as second part of the secondary key (range key) of the table | `string` | `null` | no |
 
 ## Outputs
 
@@ -55,6 +55,12 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.1.2` (2025-07-10)
+
+- [PR #9](https://github.com/ThiagoPanini/tf-modules-showcase/pull/9) - Translate all Portuguese content to English across the repository
+- Translate main documentation and GitHub templates to English<br><br>Co-authored-by: ThiagoPanini <38161178+ThiagoPanini@users.noreply.github.com>
+- Complete translation of all Terraform modules to English<br><br>Co-authored-by: ThiagoPanini <38161178+ThiagoPanini@users.noreply.github.com>
 
 ## `v0.1.1` (2025-03-03)
 

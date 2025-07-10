@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/lambda-function/v0.0.1"
+  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/lambda-function/v0.0.2"
 
   # See inputs below for additional required parameters
 }
@@ -47,6 +47,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.0.2` (2025-07-10)
+
+- [PR #9](https://github.com/ThiagoPanini/tf-modules-showcase/pull/9) - Translate all Portuguese content to English across the repository
+- Complete translation of all Terraform modules to English<br><br>Co-authored-by: ThiagoPanini <38161178+ThiagoPanini@users.noreply.github.com>
 
 ## `v0.0.1` (2025-07-10)
 
