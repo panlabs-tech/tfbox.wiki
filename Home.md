@@ -7,10 +7,9 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [aws/dynamodb-table](/ThiagoPanini/tf-modules-showcase/wiki/aws∕dynamodb‒table) | v0.1.2 |
-| [aws/iam-role](/ThiagoPanini/tf-modules-showcase/wiki/aws∕iam‒role) | v0.1.1 |
-| [aws/lambda-function](/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒function) | v0.0.2 |
-| [aws/lambda-layer](/ThiagoPanini/tf-modules-showcase/wiki/aws∕lambda‒layer) | v0.0.2 |
+| [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.1.2 |
+| [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.1.1 |
+| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.0.3 |
 
 ## How to Use
 
@@ -19,7 +18,7 @@ usage and examples, refer to the documentation links provided in the table.
 
 ## Contributing
 If you would like to contribute to these modules or report issues, please visit the 
-[GitHub Repository](https://github.com/ThiagoPanini/tf-modules-showcase) for more information.
+[GitHub Repository](https://github.com/ThiagoPanini/tfbox) for more information.
 
 ---
 

@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_iam_role" {
-  source = "git::https://github.com/ThiagoPanini/tf-modules-showcase.git?ref=aws/iam-role/v0.1.1"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/iam-role/v0.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -17,7 +17,7 @@ module "aws_iam_role" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.4 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
 | <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.50 |
 
 ## Providers
