@@ -61,6 +61,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v001-2025-07-21">v0.0.1 (2025-07-21)</a></li>
           </ul>
         </li>

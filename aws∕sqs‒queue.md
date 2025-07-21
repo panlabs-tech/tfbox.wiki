@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_sqs_queue" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v0.0.1"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v0.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -47,6 +47,7 @@ No modules.
 | <a name="input_access_policy_configuration_type"></a> [access\_policy\_configuration\_type](#input\_access\_policy\_configuration\_type) | Type of access policy configuration. Can be 'inline' or 'file'. | `string` | `"file"` | no |
 | <a name="input_access_policy_file_path"></a> [access\_policy\_file\_path](#input\_access\_policy\_file\_path) | The file path for the access policy if access\_policy\_configuration\_type is 'file'. | `string` | `""` | no |
 | <a name="input_content_based_deduplication"></a> [content\_based\_deduplication](#input\_content\_based\_deduplication) | Enables content-based deduplication for FIFO queues. | `bool` | `false` | no |
+| <a name="input_copy_dlq_config_from_source_queue"></a> [copy\_dlq\_config\_from\_source\_queue](#input\_copy\_dlq\_config\_from\_source\_queue) | Whether to copy the source queue's configuration to the dead-letter queue. If true, the DLQ will inherit the source queue's settings such as visibility timeout, message retention, etc. If false, users need to configure DLQ settings separately through variables provided. | `bool` | `false` | no |
 | <a name="input_create_access_policy"></a> [create\_access\_policy](#input\_create\_access\_policy) | Boolean to enable creation of access policy for the SQS queue. | `bool` | `false` | no |
 | <a name="input_create_dead_letter_queue"></a> [create\_dead\_letter\_queue](#input\_create\_dead\_letter\_queue) | Whether to create and attach a dead letter queue. | `bool` | `true` | no |
 | <a name="input_create_fifo_queue"></a> [create\_fifo\_queue](#input\_create\_fifo\_queue) | Boolean to create FIFO queue. | `bool` | `false` | no |
@@ -80,6 +81,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.1.0` (2025-07-21)
+
+- [PR #18](https://github.com/ThiagoPanini/tfbox/pull/18) - pr(main): Enabling DLQ queue config copying params from source queue
+- feat(SQSQueue): enabling a feature to copy dlq config from source queue
 
 ## `v0.0.1` (2025-07-21)
 
