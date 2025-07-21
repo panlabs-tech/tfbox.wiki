@@ -9,7 +9,8 @@ providing an overview of their functionality and the latest versions.
 | -- | -- |
 | [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.1.2 |
 | [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.1.1 |
-| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.0.3 |
+| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.1.0 |
+| [aws/sqs-queue](/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue) | v0.0.1 |
 
 ## How to Use
 

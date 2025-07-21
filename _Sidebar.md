@@ -44,9 +44,24 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v003-2025-07-13">v0.0.3 (2025-07-13)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v002-2025-07-10">v0.0.2 (2025-07-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v001-2025-07-10">v0.0.1 (2025-07-10)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue"><b>aws/sqs-queue</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v001-2025-07-21">v0.0.1 (2025-07-21)</a></li>
           </ul>
         </li>
       </ul>

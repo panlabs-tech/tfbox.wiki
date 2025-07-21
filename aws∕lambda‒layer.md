@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_layer" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.0.3"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -56,6 +56,11 @@ No outputs.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.1.0` (2025-07-21)
+
+- [PR #17](https://github.com/ThiagoPanini/tfbox/pull/17) - pr(main): Release SQS Queue Module v0.0.1
+- feat(SQSQueue): starting the module development
 
 ## `v0.0.3` (2025-07-13)
 
