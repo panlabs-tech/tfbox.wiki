@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.1.2"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.2.0"
 
   # See inputs below for additional required parameters
 }
@@ -47,14 +47,24 @@ No modules.
 | <a name="input_attributes"></a> [attributes](#input\_attributes) | Information about attributes used in index (hash and range key) of the table in the format [{'name': 'field\_name', 'type': 'field\_type'}]. All indexes defined for the table (hash key and range key) must mandatorily be contained as elements of this attribute list. | `list(map(string))` | `[]` | no |
 | <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Type of billing associated with consumption of items from the created table | `string` | `"PAY_PER_REQUEST"` | no |
 | <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Attribute name to be used as second part of the secondary key (range key) of the table | `string` | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the DynamoDB table. | `map(string)` | `{}` | no |
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_table_arn"></a> [table\_arn](#output\_table\_arn) | ARN of the DynamoDB table. |
+| <a name="output_table_id"></a> [table\_id](#output\_table\_id) | ID of the DynamoDB table. |
+| <a name="output_table_name"></a> [table\_name](#output\_table\_name) | Name of the DynamoDB table. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.2.0` (2025-07-29)
+
+- [PR #19](https://github.com/ThiagoPanini/tfbox/pull/19) - pr(main): Adding outputs and support for custom user tags
+- feat: exposing outputs for each module and implementing user custom tags
 
 ## `v0.1.2` (2025-07-10)
 

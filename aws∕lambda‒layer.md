@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_layer" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.1.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.2.0"
 
   # See inputs below for additional required parameters
 }
@@ -51,11 +51,20 @@ No modules.
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_layer_arns"></a> [layer\_arns](#output\_layer\_arns) | ARNs of the created Lambda layers. |
+| <a name="output_layer_names"></a> [layer\_names](#output\_layer\_names) | Names of the created Lambda layers. |
+| <a name="output_layer_versions"></a> [layer\_versions](#output\_layer\_versions) | Version numbers of the created Lambda layers. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.2.0` (2025-07-29)
+
+- [PR #19](https://github.com/ThiagoPanini/tfbox/pull/19) - pr(main): Adding outputs and support for custom user tags
+- feat: exposing outputs for each module and implementing user custom tags
 
 ## `v0.1.0` (2025-07-21)
 

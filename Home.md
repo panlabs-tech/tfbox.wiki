@@ -7,10 +7,10 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.1.2 |
-| [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.1.1 |
-| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.1.0 |
-| [aws/sqs-queue](/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue) | v0.1.0 |
+| [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.2.0 |
+| [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.2.0 |
+| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.2.0 |
+| [aws/sqs-queue](/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue) | v0.2.0 |
 
 ## How to Use
 

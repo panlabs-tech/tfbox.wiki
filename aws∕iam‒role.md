@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_iam_role" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/iam-role/v0.1.1"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/iam-role/v0.2.0"
 
   # See inputs below for additional required parameters
 }
@@ -53,14 +53,24 @@ No modules.
 | <a name="input_trust_policy_filepath"></a> [trust\_policy\_filepath](#input\_trust\_policy\_filepath) | Path to the JSON file that defines the trust policy to be associated with the role. | `string` | n/a | yes |
 | <a name="input_existent_policy_arns"></a> [existent\_policy\_arns](#input\_existent\_policy\_arns) | ARNs of existing IAM policies to be linked in the role created through this module call. | `list(string)` | `[]` | no |
 | <a name="input_policy_templates_destination_dir"></a> [policy\_templates\_destination\_dir](#input\_policy\_templates\_destination\_dir) | Output directory to be used to store all template files already rendered after variable substitution. If not passed explicitly, the template output directory will be automatically created by the module at the same level as the path defined in var.policies\_templates\_source\_dir | `string` | `""` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the IAM role. | `map(string)` | `{}` | no |
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_attached_policy_arns"></a> [attached\_policy\_arns](#output\_attached\_policy\_arns) | List of ARNs for policies attached to the IAM role. |
+| <a name="output_role_arn"></a> [role\_arn](#output\_role\_arn) | ARN of the IAM role. |
+| <a name="output_role_name"></a> [role\_name](#output\_role\_name) | Name of the IAM role. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.2.0` (2025-07-29)
+
+- [PR #19](https://github.com/ThiagoPanini/tfbox/pull/19) - pr(main): Adding outputs and support for custom user tags
+- feat: exposing outputs for each module and implementing user custom tags
 
 ## `v0.1.1` (2025-07-10)
 

@@ -11,6 +11,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v012-2025-07-10">v0.1.2 (2025-07-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v011-2025-03-03">v0.1.1 (2025-03-03)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v010-2025-02-19">v0.1.0 (2025-02-19)</a></li>
@@ -28,6 +29,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v011-2025-07-10">v0.1.1 (2025-07-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v010-2025-03-04">v0.1.0 (2025-03-04)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v001-2025-03-03">v0.0.1 (2025-03-03)</a></li>
@@ -44,6 +46,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v003-2025-07-13">v0.0.3 (2025-07-13)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v002-2025-07-10">v0.0.2 (2025-07-10)</a></li>
@@ -61,6 +64,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v001-2025-07-21">v0.0.1 (2025-07-21)</a></li>
           </ul>

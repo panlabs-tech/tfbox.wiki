@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_sqs_queue" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v0.1.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v0.2.0"
 
   # See inputs below for additional required parameters
 }
@@ -72,15 +72,27 @@ No modules.
 | <a name="input_message_retention_seconds"></a> [message\_retention\_seconds](#input\_message\_retention\_seconds) | The length of time, in seconds, that Amazon SQS retains a message that does not get deleted. | `number` | `345600` | no |
 | <a name="input_receive_wait_time_seconds"></a> [receive\_wait\_time\_seconds](#input\_receive\_wait\_time\_seconds) | The time for which a ReceiveMessage call will wait for a message to arrive. In other words, the maximum amount of time that polling will wait for messages to become available to receive. | `number` | `0` | no |
 | <a name="input_sqs_managed_sse_enabled"></a> [sqs\_managed\_sse\_enabled](#input\_sqs\_managed\_sse\_enabled) | Boolean to enable SQS managed server-side encryption (SSE). | `bool` | `false` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the SQS queue(s). | `map(string)` | `{}` | no |
 | <a name="input_visibility_timeout_seconds"></a> [visibility\_timeout\_seconds](#input\_visibility\_timeout\_seconds) | The visibility timeout for the queue (in seconds). Visibility timeout sets the length of time that a message received from a queue (by one consumer) will not be visible to the other message consumers. | `number` | `30` | no |
 
 ## Outputs
 
-No outputs.
+| Name | Description |
+|------|-------------|
+| <a name="output_dlq_arn"></a> [dlq\_arn](#output\_dlq\_arn) | ARN of the dead-letter queue, if created. |
+| <a name="output_queue_arn"></a> [queue\_arn](#output\_queue\_arn) | ARN of the SQS queue. |
+| <a name="output_queue_name"></a> [queue\_name](#output\_queue\_name) | Name of the SQS queue. |
+| <a name="output_queue_url"></a> [queue\_url](#output\_queue\_url) | URL of the SQS queue. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.2.0` (2025-07-29)
+
+- [PR #19](https://github.com/ThiagoPanini/tfbox/pull/19) - pr(main): Adding outputs and support for custom user tags
+- feat: exposing outputs for each module and implementing user custom tags
+- fix(SQSQueue): fixing dlq_arn output
 
 ## `v0.1.0` (2025-07-21)
 
