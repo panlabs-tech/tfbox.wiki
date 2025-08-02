@@ -58,6 +58,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic"><b>aws/sns-topic</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#v001-2025-08-02">v0.0.1 (2025-08-02)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue"><b>aws/sqs-queue</b></a></summary>
       <ul>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#usage">Usage</a></li>
