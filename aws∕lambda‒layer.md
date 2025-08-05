@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_layer" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.2.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -56,6 +56,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.3.0` (2025-08-05)
+
+- [PR #24](https://github.com/ThiagoPanini/tfbox/pull/24) - pr(main): refs/heads/feature/improve-lambda-layer-logic -> main
+- feat(aws/lambda-layer): refactoring zip package logic
 
 ## `v0.2.0` (2025-07-29)
 

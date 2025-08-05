@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.0.1"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.1.0"
 
   # See inputs below for additional required parameters
 }
@@ -65,8 +65,8 @@ No modules.
 
 # Changelog
 
-## `v0.0.1` (2025-08-05)
+## `v0.1.0` (2025-08-05)
 
-- [PR #23](https://github.com/ThiagoPanini/tfbox/pull/23) - WIP: Launch of aws/lambda-function module
+- [PR #24](https://github.com/ThiagoPanini/tfbox/pull/24) - pr(main): refs/heads/feature/improve-lambda-layer-logic -> main
 - feat(LambdaFunction): first approach to zip and deploy lambda functions (wip)
 - ci: adding steps for aws/sns-topic and aws/lambda-function modules
