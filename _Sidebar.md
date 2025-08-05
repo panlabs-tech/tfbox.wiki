@@ -40,6 +40,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function"><b>aws/lambda-function</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v001-2025-08-05">v0.0.1 (2025-08-05)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer"><b>aws/lambda-layer</b></a></summary>
       <ul>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#usage">Usage</a></li>

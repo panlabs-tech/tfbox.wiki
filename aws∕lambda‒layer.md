@@ -24,7 +24,6 @@ module "aws_lambda_layer" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_archive"></a> [archive](#provider\_archive) | n/a |
 | <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.50 |
 | <a name="provider_null"></a> [null](#provider\_null) | n/a |
 
@@ -39,23 +38,20 @@ No modules.
 | [aws_lambda_layer_version.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_layer_version) | resource |
 | [null_resource.build_layer](https://registry.terraform.io/providers/hashicorp/null/latest/docs/resources/resource) | resource |
 | [null_resource.cleanup_layer_build](https://registry.terraform.io/providers/hashicorp/null/latest/docs/resources/resource) | resource |
-| [archive_file.layer_zip](https://registry.terraform.io/providers/hashicorp/archive/latest/docs/data-sources/file) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
 | <a name="input_layers_info"></a> [layers\_info](#input\_layers\_info) | A layer configuration map holding the details for each layer to be created. Each key is the logical name of the layer, and the value is an object containing options such as Python requirements, runtime, description, and compatible architectures. | <pre>map(<br/>    object(<br/>      {<br/>        python_requirements      = list(string)<br/>        runtime                  = string<br/>        description              = optional(string, "A lambda layer created by Terraform module at git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer")<br/>        compatible_architectures = optional(list(string), ["x86_64"])<br/>        license_info             = optional(string, null)<br/>      }<br/>    )<br/>  )</pre> | n/a | yes |
-| <a name="input_cleanup_after_build"></a> [cleanup\_after\_build](#input\_cleanup\_after\_build) | If true, the module will remove the temporary build directories after creating the Lambda layers. | `bool` | `true` | no |
-| <a name="input_layers_mount_point"></a> [layers\_mount\_point](#input\_layers\_mount\_point) | The directory where layers will be built. This is a temporary directory used during the layer creation process. If this value is set to an empty string, the module will use a default path based on the root of the Terraform project. | `string` | `""` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_layer_arns"></a> [layer\_arns](#output\_layer\_arns) | ARNs of the created Lambda layers. |
-| <a name="output_layer_names"></a> [layer\_names](#output\_layer\_names) | Names of the created Lambda layers. |
-| <a name="output_layer_versions"></a> [layer\_versions](#output\_layer\_versions) | Version numbers of the created Lambda layers. |
+| <a name="output_layers_arns"></a> [layers\_arns](#output\_layers\_arns) | ARNs of the created Lambda layers. |
+| <a name="output_layers_names"></a> [layers\_names](#output\_layers\_names) | Names of the created Lambda layers. |
+| <a name="output_layers_versions"></a> [layers\_versions](#output\_layers\_versions) | Version numbers of the created Lambda layers. |
 
 <!-- END_TF_DOCS -->
 
