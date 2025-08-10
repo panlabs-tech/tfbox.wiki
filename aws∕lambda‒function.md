@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.2.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -31,7 +31,7 @@ module "aws_lambda_function" {
 
 | Name | Source | Version |
 |------|--------|---------|
-| <a name="module_aws_lambda_layers"></a> [aws\_lambda\_layers](#module\_aws\_lambda\_layers) | ../lambda-layer | n/a |
+| <a name="module_aws_lambda_layers"></a> [aws\_lambda\_layers](#module\_aws\_lambda\_layers) | git::https://github.com/ThiagoPanini/tfbox.git | aws/lambda-layer/v0.4.0 |
 
 ## Resources
 
@@ -74,6 +74,12 @@ module "aws_lambda_function" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.3.0` (2025-08-10)
+
+- [PR #26](https://github.com/ThiagoPanini/tfbox/pull/26) - pr(main): Release aws/lambda-function module v0.3.0
+- feat(aws/lambda-function): updating call for aws/lambda-layer module for v0.4.0
+- chore(aws/lambda-function): removing ToDos comment
 
 ## `v0.2.0` (2025-08-10)
 
