@@ -46,6 +46,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v031-2025-08-10">v0.3.1 (2025-08-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v030-2025-08-10">v0.3.0 (2025-08-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v020-2025-08-10">v0.2.0 (2025-08-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v010-2025-08-05">v0.1.0 (2025-08-05)</a></li>

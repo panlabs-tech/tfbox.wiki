@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.3.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.3.1"
 
   # See inputs below for additional required parameters
 }
@@ -74,6 +74,11 @@ module "aws_lambda_function" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.3.1` (2025-08-10)
+
+- [PR #27](https://github.com/ThiagoPanini/tfbox/pull/27) - pr(main): Fixing aws/lambda-function module when `source_code_path` is two or more levels above
+- fix(aws/lambda-function): adding support for source package path in upper levels
 
 ## `v0.3.0` (2025-08-10)
 
