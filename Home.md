@@ -9,7 +9,7 @@ providing an overview of their functionality and the latest versions.
 | -- | -- |
 | [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.2.0 |
 | [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.2.0 |
-| [aws/lambda-function](/ThiagoPanini/tfbox/wiki/aws∕lambda‒function) | v0.3.1 |
+| [aws/lambda-function](/ThiagoPanini/tfbox/wiki/aws∕lambda‒function) | v0.4.0 |
 | [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.4.0 |
 | [aws/sns-topic](/ThiagoPanini/tfbox/wiki/aws∕sns‒topic) | v0.0.1 |
 | [aws/sqs-queue](/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue) | v0.2.0 |

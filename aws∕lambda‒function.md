@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.3.1"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.4.0"
 
   # See inputs below for additional required parameters
 }
@@ -50,15 +50,15 @@ module "aws_lambda_function" {
 |------|-------------|------|---------|:--------:|
 | <a name="input_function_name"></a> [function\_name](#input\_function\_name) | Name of the Lambda function | `string` | n/a | yes |
 | <a name="input_lambda_handler"></a> [lambda\_handler](#input\_lambda\_handler) | Lambda function handler (e.g., lambda\_function.lambda\_handler). | `string` | n/a | yes |
-| <a name="input_layers_map"></a> [layers\_map](#input\_layers\_map) | Map of Lambda Layers to create if create\_lambda\_layers is true. Each key is the layer name, and the value is an object with layer configuration. | <pre>map(<br/>    object(<br/>      {<br/>        requirements             = list(string)<br/>        runtime                  = string<br/>        description              = optional(string, "A lambda layer created by Terraform module at git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer")<br/>        compatible_architectures = optional(list(string), ["x86_64"])<br/>        license_info             = optional(string, null)<br/>      }<br/>    )<br/>  )</pre> | n/a | yes |
 | <a name="input_role_arn"></a> [role\_arn](#input\_role\_arn) | IAM role ARN for Lambda execution | `string` | n/a | yes |
 | <a name="input_runtime"></a> [runtime](#input\_runtime) | Lambda runtime (e.g., python3.13, nodejs22.x) | `string` | n/a | yes |
 | <a name="input_source_code_path"></a> [source\_code\_path](#input\_source\_code\_path) | The local path where the Lambda source code is located (e.g 'app', 'app/src' or 'app/src/my\_app\_slice'). | `string` | n/a | yes |
 | <a name="input_architectures"></a> [architectures](#input\_architectures) | Lambda code architecture (e.g., x86\_64, arm64) | `list(string)` | <pre>[<br/>  "x86_64"<br/>]</pre> | no |
 | <a name="input_create_eventbridge_trigger"></a> [create\_eventbridge\_trigger](#input\_create\_eventbridge\_trigger) | Whether to create an EventBridge rule to trigger the Lambda function based on a cron expression. | `bool` | `false` | no |
-| <a name="input_create_lambda_layers"></a> [create\_lambda\_layers](#input\_create\_lambda\_layers) | Whether to create Lambda Layers using the aws/lambda-layer module. | `bool` | `false` | no |
 | <a name="input_cron_expression"></a> [cron\_expression](#input\_cron\_expression) | Cron expression to schedule the Lambda function using EventBridge (e.g., cron(0 12 * * ? *)). | `string` | `""` | no |
 | <a name="input_environment_variables"></a> [environment\_variables](#input\_environment\_variables) | Map of environment variables to set for the Lambda function. | `map(string)` | `{}` | no |
+| <a name="input_layers_to_create"></a> [layers\_to\_create](#input\_layers\_to\_create) | Map of Lambda Layers to create if create\_lambda\_layers is true. Each key is the layer name, and the value is an object with layer configuration. | <pre>map(<br/>    object(<br/>      {<br/>        requirements             = list(string)<br/>        runtime                  = string<br/>        description              = optional(string, "A lambda layer created by Terraform module at git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer")<br/>        compatible_architectures = optional(list(string), ["x86_64"])<br/>        license_info             = optional(string, null)<br/>      }<br/>    )<br/>  )</pre> | `{}` | no |
+| <a name="input_managed_layers_arns"></a> [managed\_layers\_arns](#input\_managed\_layers\_arns) | List of ARNs for AWS managed Lambda Layers to attach to the function (e.g., AWS provided layers or layers from other accounts). | `list(string)` | `[]` | no |
 | <a name="input_memory_size"></a> [memory\_size](#input\_memory\_size) | Function memory size in MB from 128 MB to 10240 MB (10 GB) | `number` | `128` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the Lambda function. | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | Function timeout in seconds | `number` | `60` | no |
@@ -74,6 +74,11 @@ module "aws_lambda_function" {
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.4.0` (2025-09-08)
+
+- [PR #28](https://github.com/ThiagoPanini/tfbox/pull/28) - pr(main): Improving lambda layer creation and attachment on aws/lambda-function module
+- feat(aws/lambda-function): adding support for aws managed lambda layers
 
 ## `v0.3.1` (2025-08-10)
 
