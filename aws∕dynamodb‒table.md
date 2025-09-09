@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.2.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -47,6 +47,8 @@ No modules.
 | <a name="input_attributes"></a> [attributes](#input\_attributes) | Information about attributes used in index (hash and range key) of the table in the format [{'name': 'field\_name', 'type': 'field\_type'}]. All indexes defined for the table (hash key and range key) must mandatorily be contained as elements of this attribute list. | `list(map(string))` | `[]` | no |
 | <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Type of billing associated with consumption of items from the created table | `string` | `"PAY_PER_REQUEST"` | no |
 | <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Attribute name to be used as second part of the secondary key (range key) of the table | `string` | `null` | no |
+| <a name="input_stream_enabled"></a> [stream\_enabled](#input\_stream\_enabled) | Indicates whether DynamoDB Streams is to be enabled (true) or disabled (false). | `bool` | `false` | no |
+| <a name="input_stream_view_type"></a> [stream\_view\_type](#input\_stream\_view\_type) | When an item in the table is modified, StreamViewType determines what information is written to the stream for this table. Valid values are: 'NEW\_IMAGE', 'OLD\_IMAGE', 'NEW\_AND\_OLD\_IMAGES', 'KEYS\_ONLY'. | `string` | `null` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the DynamoDB table. | `map(string)` | `{}` | no |
 
 ## Outputs
@@ -60,6 +62,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.3.0` (2025-09-09)
+
+- [PR #29](https://github.com/ThiagoPanini/tfbox/pull/29) - pr(main): Adding stream support for dynamodb tables
+- feat(aws/dynamodb-table): adding stream support for the module
 
 ## `v0.2.0` (2025-07-29)
 

@@ -11,11 +11,11 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v030-2025-09-09">v0.3.0 (2025-09-09)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v012-2025-07-10">v0.1.2 (2025-07-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v011-2025-03-03">v0.1.1 (2025-03-03)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v010-2025-02-19">v0.1.0 (2025-02-19)</a></li>
-            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table#v001-2025-02-18">v0.0.1 (2025-02-18)</a></li>
           </ul>
         </li>
       </ul>
