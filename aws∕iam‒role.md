@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_iam_role" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/iam-role/v0.2.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/iam-role/v0.3.0"
 
   # See inputs below for additional required parameters
 }
@@ -37,9 +37,8 @@ No modules.
 | Name | Type |
 |------|------|
 | [aws_iam_policy.policies](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy) | resource |
-| [aws_iam_role.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
-| [aws_iam_role_policy_attachment.existent_attachment](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
-| [aws_iam_role_policy_attachment.inline_attachments](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
+| [aws_iam_role.roles](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role) | resource |
+| [aws_iam_role_policy_attachment.policies_attachments](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_role_policy_attachment) | resource |
 | [template_dir.policies_templates](https://registry.terraform.io/providers/hashicorp/template/latest/docs/resources/dir) | resource |
 | [local_file.policies_files](https://registry.terraform.io/providers/hashicorp/local/latest/docs/data-sources/file) | data source |
 
@@ -47,25 +46,25 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_policy_templates_source_dir"></a> [policy\_templates\_source\_dir](#input\_policy\_templates\_source\_dir) | Input directory containing all templates defined for creating IAM policies. | `string` | n/a | yes |
-| <a name="input_policy_templates_vars"></a> [policy\_templates\_vars](#input\_policy\_templates\_vars) | Variables and their respective values to be substituted in the provided policy templates. | `map(string)` | n/a | yes |
-| <a name="input_role_name"></a> [role\_name](#input\_role\_name) | Name of the IAM role to be created. | `string` | n/a | yes |
-| <a name="input_trust_policy_filepath"></a> [trust\_policy\_filepath](#input\_trust\_policy\_filepath) | Path to the JSON file that defines the trust policy to be associated with the role. | `string` | n/a | yes |
-| <a name="input_existent_policy_arns"></a> [existent\_policy\_arns](#input\_existent\_policy\_arns) | ARNs of existing IAM policies to be linked in the role created through this module call. | `list(string)` | `[]` | no |
-| <a name="input_policy_templates_destination_dir"></a> [policy\_templates\_destination\_dir](#input\_policy\_templates\_destination\_dir) | Output directory to be used to store all template files already rendered after variable substitution. If not passed explicitly, the template output directory will be automatically created by the module at the same level as the path defined in var.policies\_templates\_source\_dir | `string` | `""` | no |
+| <a name="input_policies_template_config"></a> [policies\_template\_config](#input\_policies\_template\_config) | Configuration for IAM policy templates, including source and destination directories and template variables. | <pre>object(<br/>    {<br/>      templates_source_dir = string<br/>      templates_vars       = map(string)<br/>    }<br/>  )</pre> | n/a | yes |
+| <a name="input_roles_config"></a> [roles\_config](#input\_roles\_config) | List of configuration maps for each IAM role that should be created in a single module call, including role name, trust policy file path and associated policy ARNs. | <pre>list(<br/>    object(<br/>      {<br/>        role_name             = string<br/>        trust_policy_filepath = string<br/>        policies_arns         = list(string)<br/>      }<br/>    )<br/>  )</pre> | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the IAM role. | `map(string)` | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_attached_policy_arns"></a> [attached\_policy\_arns](#output\_attached\_policy\_arns) | List of ARNs for policies attached to the IAM role. |
-| <a name="output_role_arn"></a> [role\_arn](#output\_role\_arn) | ARN of the IAM role. |
-| <a name="output_role_name"></a> [role\_name](#output\_role\_name) | Name of the IAM role. |
+| <a name="output_policies_arns"></a> [policies\_arns](#output\_policies\_arns) | ARNs of the policies attached to the IAM roles. |
+| <a name="output_roles_arns"></a> [roles\_arns](#output\_roles\_arns) | ARNs of the created IAM roles. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.3.0` (2025-09-10)
+
+- [PR #30](https://github.com/ThiagoPanini/tfbox/pull/30) - pr(main): Improving the way users interact with iam_role module
+- feat: improving way that policies and roles are created and enabling users to create multiple roles in a single module call
 
 ## `v0.2.0` (2025-07-29)
 

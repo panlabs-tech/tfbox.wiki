@@ -29,6 +29,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v030-2025-09-10">v0.3.0 (2025-09-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v011-2025-07-10">v0.1.1 (2025-07-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#v010-2025-03-04">v0.1.0 (2025-03-04)</a></li>
