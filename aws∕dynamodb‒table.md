@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.3.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v0.4.0"
 
   # See inputs below for additional required parameters
 }
@@ -55,6 +55,7 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_stream_arn"></a> [stream\_arn](#output\_stream\_arn) | ARN of the DynamoDB table stream. |
 | <a name="output_table_arn"></a> [table\_arn](#output\_table\_arn) | ARN of the DynamoDB table. |
 | <a name="output_table_id"></a> [table\_id](#output\_table\_id) | ID of the DynamoDB table. |
 | <a name="output_table_name"></a> [table\_name](#output\_table\_name) | Name of the DynamoDB table. |
@@ -62,6 +63,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.4.0` (2025-09-10)
+
+- [PR #31](https://github.com/ThiagoPanini/tfbox/pull/31) - pr(main): Refactoring aws/lambda-layer module
+- feat: refactoring aws lambda layer module and improving the way users define layers
 
 ## `v0.3.0` (2025-09-09)
 

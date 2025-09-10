@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_layer" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.4.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.5.0"
 
   # See inputs below for additional required parameters
 }
@@ -43,20 +43,23 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_layers_map"></a> [layers\_map](#input\_layers\_map) | A layer configuration map holding the details for each layer to be created. Each key is the logical name of the layer, and the value is an object containing options such as Python requirements, runtime, description, and compatible architectures. | <pre>map(<br/>    object(<br/>      {<br/>        requirements             = list(string)<br/>        runtime                  = string<br/>        description              = optional(string, "A lambda layer created by Terraform module at git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer")<br/>        compatible_architectures = optional(list(string), ["x86_64"])<br/>        license_info             = optional(string, null)<br/>      }<br/>    )<br/>  )</pre> | n/a | yes |
+| <a name="input_layers_config"></a> [layers\_config](#input\_layers\_config) | A configuration object for the Lambda layers, including the mount point for building layers and whether to clean up temporary build directories after layer creation. | <pre>list(<br/>    object(<br/>      {<br/>        name                     = string<br/>        requirements             = list(string)<br/>        runtime                  = list(string)<br/>        description              = optional(string, "A lambda layer powered by tfbox")<br/>        compatible_architectures = optional(list(string), ["x86_64"])<br/>        license_info             = optional(string, null)<br/>      }<br/>    )<br/>  )</pre> | n/a | yes |
 | <a name="input_layers_programming_language"></a> [layers\_programming\_language](#input\_layers\_programming\_language) | The programming language for the Lambda layers. Currently, only 'python' is supported. | `string` | `"python"` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_layers_arns"></a> [layers\_arns](#output\_layers\_arns) | ARNs of the created Lambda layers. |
-| <a name="output_layers_names"></a> [layers\_names](#output\_layers\_names) | Names of the created Lambda layers. |
-| <a name="output_layers_versions"></a> [layers\_versions](#output\_layers\_versions) | Version numbers of the created Lambda layers. |
+| <a name="output_layers_arns"></a> [layers\_arns](#output\_layers\_arns) | A map of Lambda layer ARNs created by this module, with layer names as keys. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.5.0` (2025-09-10)
+
+- [PR #31](https://github.com/ThiagoPanini/tfbox/pull/31) - pr(main): Refactoring aws/lambda-layer module
+- feat: refactoring aws lambda layer module and improving the way users define layers
 
 ## `v0.4.0` (2025-08-10)
 
