@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_layer" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.5.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-layer/v0.6.0"
 
   # See inputs below for additional required parameters
 }
@@ -55,6 +55,12 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.6.0` (2025-09-17)
+
+- [PR #32](https://github.com/ThiagoPanini/tfbox/pull/32) - pr(main): Adding source code hash on lambda-function and lambda-layer modules
+- feat(aws/lambda-layer): adding a hash logic to the layers definition to ensure deployed layers are up to date
+- feat(aws/lambda-layer): improving hash calculation and moving it to locals.tf
 
 ## `v0.5.0` (2025-09-10)
 

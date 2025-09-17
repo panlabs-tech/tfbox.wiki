@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.5.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v0.6.0"
 
   # See inputs below for additional required parameters
 }
@@ -55,8 +55,10 @@ No modules.
 | <a name="input_create_eventbridge_trigger"></a> [create\_eventbridge\_trigger](#input\_create\_eventbridge\_trigger) | Whether to create an EventBridge rule to trigger the Lambda function based on a cron expression. | `bool` | `false` | no |
 | <a name="input_cron_expression"></a> [cron\_expression](#input\_cron\_expression) | Cron expression to schedule the Lambda function using EventBridge (e.g., cron(0 12 * * ? *)). | `string` | `""` | no |
 | <a name="input_environment_variables"></a> [environment\_variables](#input\_environment\_variables) | Map of environment variables to set for the Lambda function. | `map(string)` | `{}` | no |
+| <a name="input_exclude_patterns"></a> [exclude\_patterns](#input\_exclude\_patterns) | List of glob patterns for files/directories to exclude from source code hash calculation. These files won't trigger Lambda redeployment when changed. | `list(string)` | <pre>[<br/>  "**/__pycache__/**",<br/>  "**/*.pyc",<br/>  "**/*.pyo",<br/>  "**/.git/**",<br/>  "**/.gitignore",<br/>  "**/.DS_Store",<br/>  "**/Thumbs.db",<br/>  "**/.vscode/**",<br/>  "**/.idea/**",<br/>  "**/README.md",<br/>  "**/readme.md",<br/>  "**/*.md",<br/>  "**/tests/**",<br/>  "**/test_*.py",<br/>  "**/*_test.py",<br/>  "**/docs/**",<br/>  "**/.pytest_cache/**",<br/>  "**/node_modules/**",<br/>  "**/.env*",<br/>  "**/tmp/**",<br/>  "**/temp/**"<br/>]</pre> | no |
 | <a name="input_layers_arns"></a> [layers\_arns](#input\_layers\_arns) | List of ARNs for AWS managed Lambda Layers to attach to the function (e.g., AWS provided layers or layers from other accounts). | `list(string)` | `[]` | no |
 | <a name="input_memory_size"></a> [memory\_size](#input\_memory\_size) | Function memory size in MB from 128 MB to 10240 MB (10 GB) | `number` | `128` | no |
+| <a name="input_source_code_hash_enabled"></a> [source\_code\_hash\_enabled](#input\_source\_code\_hash\_enabled) | Whether to enable source code hash calculation for change detection. If false, will use timestamp-based triggers (always redeploy). | `bool` | `true` | no |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the Lambda function. | `map(string)` | `{}` | no |
 | <a name="input_timeout"></a> [timeout](#input\_timeout) | Function timeout in seconds | `number` | `60` | no |
 
@@ -71,6 +73,11 @@ No modules.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v0.6.0` (2025-09-17)
+
+- [PR #32](https://github.com/ThiagoPanini/tfbox/pull/32) - pr(main): Adding source code hash on lambda-function and lambda-layer modules
+- feat(aws/lambda-function): adding source code hash to track application changes and force lambda redeployments
 
 ## `v0.5.0` (2025-09-10)
 

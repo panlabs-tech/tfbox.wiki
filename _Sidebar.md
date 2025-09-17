@@ -47,11 +47,11 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v060-2025-09-17">v0.6.0 (2025-09-17)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v050-2025-09-10">v0.5.0 (2025-09-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v040-2025-09-08">v0.4.0 (2025-09-08)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v031-2025-08-10">v0.3.1 (2025-08-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v030-2025-08-10">v0.3.0 (2025-08-10)</a></li>
-            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒function#v020-2025-08-10">v0.2.0 (2025-08-10)</a></li>
           </ul>
         </li>
       </ul>
@@ -65,11 +65,11 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#changelog">Changelog</a>
           <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v060-2025-09-17">v0.6.0 (2025-09-17)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v050-2025-09-10">v0.5.0 (2025-09-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v040-2025-08-10">v0.4.0 (2025-08-10)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v030-2025-08-05">v0.3.0 (2025-08-05)</a></li>
             <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
-            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>
           </ul>
         </li>
       </ul>
