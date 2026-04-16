@@ -23,6 +23,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕glue‒job"><b>aws/glue-job</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕glue‒job#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕glue‒job#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕glue‒job#changelog">Changelog</a>
+          <ul>
+            <li><a href="/ThiagoPanini/tfbox/wiki/aws∕glue‒job#v001-2026-04-16">v0.0.1 (2026-04-16)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role"><b>aws/iam-role</b></a></summary>
       <ul>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#usage">Usage</a></li>
