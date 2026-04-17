@@ -8,7 +8,6 @@ providing an overview of their functionality and the latest versions.
 | Module Name | Latest Version |
 | -- | -- |
 | [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v0.4.0 |
-| [aws/glue-job](/ThiagoPanini/tfbox/wiki/aws∕glue‒job) | v0.0.1 |
 | [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v0.3.0 |
 | [aws/lambda-function](/ThiagoPanini/tfbox/wiki/aws∕lambda‒function) | v0.7.0 |
 | [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v0.6.0 |
