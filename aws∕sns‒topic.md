@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_sns_topic" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sns-topic/v0.0.1"
+  source = "git::https://github.com/panlabs-tech/tfbox.git?ref=aws/sns-topic/v0.0.1"
 
   # See inputs below for additional required parameters
 }

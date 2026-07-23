@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_sqs_queue" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v0.2.0"
+  source = "git::https://github.com/panlabs-tech/tfbox.git?ref=aws/sqs-queue/v0.2.0"
 
   # See inputs below for additional required parameters
 }
