@@ -23,6 +23,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster"><b>aws/ecs-cluster</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster#changelog">Changelog</a>
+          <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster#v100-2026-12-24">v1.0.0 (2026-12-24)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role"><b>aws/iam-role</b></a></summary>
       <ul>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#usage">Usage</a></li>
