@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_lambda_function" {
-  source = "git::https://github.com/panlabs-tech/tfbox.git?ref=aws/lambda-function/v0.7.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/lambda-function/v1.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -13,67 +13,89 @@ module "aws_lambda_function" {
 # Attributes
 
 <!-- BEGIN_TF_DOCS -->
+Creates a Lambda function from a local directory of code, with its log group
+and, optionally, a schedule that invokes it.
+
+Terraform packages the directory by itself, with no shell and no tool on the
+machine. The package has what the directory has, so put the dependencies in it
+beforehand, or deliver them in a layer. The function is only deployed again
+when the content of the package differs from the code that is deployed. Every
+file goes into the package readable and executable (mode 0755), whatever its
+mode in the directory, so any machine builds the same package.
+
+The package is built during the plan, inside the `.terraform` directory. To
+apply a saved plan on another machine, take `.terraform` along with the plan.
+
+The log group is `/aws/lambda/<name>`. If the function has already run without
+this module, Lambda has created that log group: import it. The role needs
+permission to write to it, but not to create it.
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.50 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.15 |
+| <a name="requirement_archive"></a> [archive](#requirement\_archive) | >= 2.5 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.27 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.50 |
-| <a name="provider_null"></a> [null](#provider\_null) | n/a |
-
-## Modules
-
-No modules.
+| ---- | ------- |
+| <a name="provider_archive"></a> [archive](#provider\_archive) | >= 2.5 |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.27 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
-| [aws_cloudwatch_event_rule.lambda_event_rule](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
-| [aws_cloudwatch_event_target.lambda_event_target](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
+| ---- | ---- |
+| [aws_cloudwatch_event_rule.schedule](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_rule) | resource |
+| [aws_cloudwatch_event_target.schedule](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_event_target) | resource |
+| [aws_cloudwatch_log_group.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudwatch_log_group) | resource |
 | [aws_lambda_function.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_function) | resource |
-| [aws_lambda_permission.eventbridge_invoke](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_permission) | resource |
-| [null_resource.cleanup_lambda_package](https://registry.terraform.io/providers/hashicorp/null/latest/docs/resources/resource) | resource |
-| [null_resource.zip_lambda_package](https://registry.terraform.io/providers/hashicorp/null/latest/docs/resources/resource) | resource |
+| [aws_lambda_permission.schedule](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lambda_permission) | resource |
+| [archive_file.package](https://registry.terraform.io/providers/hashicorp/archive/latest/docs/data-sources/file) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| <a name="input_function_name"></a> [function\_name](#input\_function\_name) | Name of the Lambda function | `string` | n/a | yes |
-| <a name="input_lambda_handler"></a> [lambda\_handler](#input\_lambda\_handler) | Lambda function handler (e.g., lambda\_function.lambda\_handler). | `string` | n/a | yes |
-| <a name="input_role_arn"></a> [role\_arn](#input\_role\_arn) | IAM role ARN for Lambda execution | `string` | n/a | yes |
-| <a name="input_runtime"></a> [runtime](#input\_runtime) | Lambda runtime (e.g., python3.13, nodejs22.x) | `string` | n/a | yes |
-| <a name="input_source_code_path"></a> [source\_code\_path](#input\_source\_code\_path) | The local path where the Lambda source code is located (e.g 'app', 'app/src' or 'app/src/my\_app\_slice'). | `string` | n/a | yes |
-| <a name="input_architectures"></a> [architectures](#input\_architectures) | Lambda code architecture (e.g., x86\_64, arm64) | `list(string)` | <pre>[<br/>  "x86_64"<br/>]</pre> | no |
-| <a name="input_create_eventbridge_trigger"></a> [create\_eventbridge\_trigger](#input\_create\_eventbridge\_trigger) | Whether to create an EventBridge rule to trigger the Lambda function based on a cron expression. | `bool` | `false` | no |
-| <a name="input_cron_expression"></a> [cron\_expression](#input\_cron\_expression) | Cron expression to schedule the Lambda function using EventBridge (e.g., cron(0 12 * * ? *)). | `string` | `""` | no |
-| <a name="input_description"></a> [description](#input\_description) | Description of the Lambda function | `string` | `""` | no |
-| <a name="input_environment_variables"></a> [environment\_variables](#input\_environment\_variables) | Map of environment variables to set for the Lambda function. | `map(string)` | `{}` | no |
-| <a name="input_exclude_patterns"></a> [exclude\_patterns](#input\_exclude\_patterns) | List of glob patterns for files/directories to exclude from source code hash calculation. These files won't trigger Lambda redeployment when changed. | `list(string)` | <pre>[<br/>  "**/__pycache__/**",<br/>  "**/*.pyc",<br/>  "**/*.pyo",<br/>  "**/.git/**",<br/>  "**/.gitignore",<br/>  "**/.DS_Store",<br/>  "**/Thumbs.db",<br/>  "**/.vscode/**",<br/>  "**/.idea/**",<br/>  "**/README.md",<br/>  "**/readme.md",<br/>  "**/*.md",<br/>  "**/tests/**",<br/>  "**/test_*.py",<br/>  "**/*_test.py",<br/>  "**/docs/**",<br/>  "**/.pytest_cache/**",<br/>  "**/node_modules/**",<br/>  "**/.env*",<br/>  "**/tmp/**",<br/>  "**/temp/**"<br/>]</pre> | no |
-| <a name="input_layers_arns"></a> [layers\_arns](#input\_layers\_arns) | List of ARNs for AWS managed Lambda Layers to attach to the function (e.g., AWS provided layers or layers from other accounts). | `list(string)` | `[]` | no |
-| <a name="input_memory_size"></a> [memory\_size](#input\_memory\_size) | Function memory size in MB from 128 MB to 10240 MB (10 GB) | `number` | `128` | no |
-| <a name="input_source_code_hash_enabled"></a> [source\_code\_hash\_enabled](#input\_source\_code\_hash\_enabled) | Whether to enable source code hash calculation for change detection. If false, will use timestamp-based triggers (always redeploy). | `bool` | `true` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the Lambda function. | `map(string)` | `{}` | no |
-| <a name="input_timeout"></a> [timeout](#input\_timeout) | Function timeout in seconds | `number` | `60` | no |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_handler"></a> [handler](#input\_handler) | Entry point of the code, in the format of the runtime. In Python, `<file>.<function>`, such as `main.handler`. | `string` | n/a | yes |
+| <a name="input_name"></a> [name](#input\_name) | Function name. | `string` | n/a | yes |
+| <a name="input_role_arn"></a> [role\_arn](#input\_role\_arn) | ARN of the role the function runs with. It must exist and trust `lambda.amazonaws.com`. | `string` | n/a | yes |
+| <a name="input_runtime"></a> [runtime](#input\_runtime) | Runtime identifier, such as `python3.14` or `nodejs24.x`. | `string` | n/a | yes |
+| <a name="input_source_dir"></a> [source\_dir](#input\_source\_dir) | Path of the directory with the code of the function. Its content goes to the root of the package, so `handler` does not have the name of the directory. | `string` | n/a | yes |
+| <a name="input_architectures"></a> [architectures](#input\_architectures) | Instruction set of the function, as a list with one item: `x86_64` or `arm64`. | `list(string)` | <pre>[<br/>  "x86_64"<br/>]</pre> | no |
+| <a name="input_description"></a> [description](#input\_description) | Function description, of up to 256 characters. | `string` | `""` | no |
+| <a name="input_environment_variables"></a> [environment\_variables](#input\_environment\_variables) | Environment variables of the function. Whoever can read the configuration of the function can read them. | `map(string)` | `{}` | no |
+| <a name="input_exclude_patterns"></a> [exclude\_patterns](#input\_exclude\_patterns) | Glob patterns of the files to leave out of the package, relative to `source_dir`, such as `**/*.md`. A list given here replaces the default one, which only has what editors, git and Python leave behind, and `.env` files. | `list(string)` | <pre>[<br/>  "**/.env*",<br/>  "**/.git/**",<br/>  "**/.gitignore",<br/>  "**/.DS_Store",<br/>  "**/Thumbs.db",<br/>  "**/.idea/**",<br/>  "**/.vscode/**",<br/>  "**/__pycache__/**",<br/>  "**/*.pyc",<br/>  "**/*.pyo",<br/>  "**/.pytest_cache/**"<br/>]</pre> | no |
+| <a name="input_layers"></a> [layers](#input\_layers) | ARNs of the layer versions the function uses, up to 5, in the order Lambda merges them. | `list(string)` | `[]` | no |
+| <a name="input_log_retention_in_days"></a> [log\_retention\_in\_days](#input\_log\_retention\_in\_days) | Time CloudWatch keeps the logs of the function, in days: 1, 3, 5, 7, 14, 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288 or 3653. Set to 0 to keep them forever. | `number` | `30` | no |
+| <a name="input_memory_size"></a> [memory\_size](#input\_memory\_size) | Memory of the function, from 128 to 10240 MB (10 GB). CPU grows with it. | `number` | `128` | no |
+| <a name="input_schedule"></a> [schedule](#input\_schedule) | Schedule on which EventBridge invokes the function, or null to have none.<br/><br/>- `expression`: `cron(...)`, in UTC, or `rate(...)`, such as `cron(0 12 * * ? *)` or `rate(5 minutes)`. | <pre>object({<br/>    expression = string<br/>  })</pre> | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags of the function, of its log group and of its schedule. | `map(string)` | `{}` | no |
+| <a name="input_timeout"></a> [timeout](#input\_timeout) | Time the function may run, from 1 to 900 seconds (15 minutes). | `number` | `60` | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
-| <a name="output_function_arn"></a> [function\_arn](#output\_function\_arn) | ARN of the Lambda function |
-| <a name="output_function_name"></a> [function\_name](#output\_function\_name) | Name of the Lambda function |
-| <a name="output_function_role_arn"></a> [function\_role\_arn](#output\_function\_role\_arn) | IAM role ARN used by the Lambda function |
+| ---- | ----------- |
+| <a name="output_arn"></a> [arn](#output\_arn) | Function ARN. |
+| <a name="output_name"></a> [name](#output\_name) | Function name. |
+| <a name="output_role_arn"></a> [role\_arn](#output\_role\_arn) | ARN of the role the function runs with. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.0` (2026-12-24)
+
+- :twisted_rightwards_arrows:**[PR #156](https://github.com/ThiagoPanini/tfbox/pull/156)** - feat: reconstrói o tfbox como biblioteca de módulos com entrega por agentes
+- refactor(lambda-function): move o módulo para modules/aws/lambda-function<br><br>O endereço do módulo no Git e as tags não mudam.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+- feat(lambda-function)!: reconstrói a função, empacotada pelo Terraform e com log que expira<br><br>O pacote é montado durante o plan, sem shell nem `zip` na máquina, e a função só é reimplantada quando o conteúdo do pacote difere do código implantado. O módulo passa a criar o grupo de logs, que guarda os logs por 30 dias.<br><br>Variáveis que mudaram:<br>- `function_name`: `name`<br>- `source_code_path`: `source_dir`<br>- `lambda_handler`: `handler`, que aceita o formato de qualquer runtime. O conteúdo do diretório agora fica na raiz do pacote, então o handler perde o nome do diretório<br>- `layers_arns`: `layers`<br>- `create_eventbridge_trigger` e `cron_expression`: `schedule`, que também aceita `rate(...)`<br>- `exclude_patterns` agora tira os arquivos do pacote, e não só do hash. A lista padrão ficou menor, para não tirar de uma dependência o que ela usa, como `docs` e `tests`<br>- `source_code_hash_enabled` deixa de existir<br><br>Variável nova: `log_retention_in_days`.<br><br>Os outputs são `name`, `arn` e `role_arn`. O módulo exige Terraform 1.15, provider AWS 6.27 e provider archive 2.5.<br><br>Atualizar a partir da 0.x mantém a função e recria o agendamento, cuja regra passa a se chamar `<nome>-trigger`. Se a função já rodou, importe o grupo de logs `/aws/lambda/<nome>`, que a Lambda criou.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+- fix(lambda-function): confere o número de layers<br><br>O plan recusa mais de 5 layers, o limite da Lambda, e a mensagem de `log_retention_in_days` lista todos os valores aceitos.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:ThiagoPanini/tfbox#156 -->
 
 ## `v0.7.0` (2025-09-22)
 

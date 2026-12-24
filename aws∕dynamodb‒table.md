@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_dynamodb_table" {
-  source = "git::https://github.com/panlabs-tech/tfbox.git?ref=aws/dynamodb-table/v0.4.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/dynamodb-table/v1.0.0"
 
   # See inputs below for additional required parameters
 }
@@ -13,56 +13,69 @@ module "aws_dynamodb_table" {
 # Attributes
 
 <!-- BEGIN_TF_DOCS -->
+Creates a DynamoDB table and, optionally, its stream.
+
+The table is paid per request. Set `provisioned_capacity` to reserve capacity
+instead. The module keeps the reserved capacity at the given values, so it does
+not work with Application Auto Scaling.
+
+Changing the name of the table or of a key replaces the table and deletes its
+items. The type of a key is only applied when the table is created: changing it
+later has no effect.
+
+DynamoDB always encrypts the items, here with the key it owns. The module does
+not turn on point-in-time recovery or deletion protection.
+
 ## Requirements
 
 | Name | Version |
-|------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.9 |
-| <a name="requirement_aws"></a> [aws](#requirement\_aws) | ~> 5.50 |
+| ---- | ------- |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.15 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 6.0 |
 
 ## Providers
 
 | Name | Version |
-|------|---------|
-| <a name="provider_aws"></a> [aws](#provider\_aws) | ~> 5.50 |
-
-## Modules
-
-No modules.
+| ---- | ------- |
+| <a name="provider_aws"></a> [aws](#provider\_aws) | >= 6.0 |
 
 ## Resources
 
 | Name | Type |
-|------|------|
+| ---- | ---- |
 | [aws_dynamodb_table.this](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/dynamodb_table) | resource |
-| [aws_caller_identity.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/caller_identity) | data source |
-| [aws_region.current](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/data-sources/region) | data source |
 
 ## Inputs
 
 | Name | Description | Type | Default | Required |
-|------|-------------|------|---------|:--------:|
-| <a name="input_hash_key"></a> [hash\_key](#input\_hash\_key) | Attribute name to be used as primary key (hash key) of the table | `string` | n/a | yes |
-| <a name="input_name"></a> [name](#input\_name) | Name of the table to be created in DynamoDB | `string` | n/a | yes |
-| <a name="input_attributes"></a> [attributes](#input\_attributes) | Information about attributes used in index (hash and range key) of the table in the format [{'name': 'field\_name', 'type': 'field\_type'}]. All indexes defined for the table (hash key and range key) must mandatorily be contained as elements of this attribute list. | `list(map(string))` | `[]` | no |
-| <a name="input_billing_mode"></a> [billing\_mode](#input\_billing\_mode) | Type of billing associated with consumption of items from the created table | `string` | `"PAY_PER_REQUEST"` | no |
-| <a name="input_range_key"></a> [range\_key](#input\_range\_key) | Attribute name to be used as second part of the secondary key (range key) of the table | `string` | `null` | no |
-| <a name="input_stream_enabled"></a> [stream\_enabled](#input\_stream\_enabled) | Indicates whether DynamoDB Streams is to be enabled (true) or disabled (false). | `bool` | `false` | no |
-| <a name="input_stream_view_type"></a> [stream\_view\_type](#input\_stream\_view\_type) | When an item in the table is modified, StreamViewType determines what information is written to the stream for this table. Valid values are: 'NEW\_IMAGE', 'OLD\_IMAGE', 'NEW\_AND\_OLD\_IMAGES', 'KEYS\_ONLY'. | `string` | `null` | no |
-| <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the DynamoDB table. | `map(string)` | `{}` | no |
+| ---- | ----------- | ---- | ------- | :------: |
+| <a name="input_name"></a> [name](#input\_name) | Table name. | `string` | n/a | yes |
+| <a name="input_partition_key"></a> [partition\_key](#input\_partition\_key) | Partition key.<br/><br/>- `name`: name of the attribute.<br/>- `type`: `S` for string, `N` for number or `B` for binary. Defaults to `S`. | <pre>object({<br/>    name = string<br/>    type = optional(string, "S")<br/>  })</pre> | n/a | yes |
+| <a name="input_provisioned_capacity"></a> [provisioned\_capacity](#input\_provisioned\_capacity) | Capacity to reserve and pay for by the hour, or null to pay per request.<br/><br/>- `read_units`: read capacity units, at least 1.<br/>- `write_units`: write capacity units, at least 1. | <pre>object({<br/>    read_units  = number<br/>    write_units = number<br/>  })</pre> | `null` | no |
+| <a name="input_sort_key"></a> [sort\_key](#input\_sort\_key) | Sort key, or null when the partition key alone identifies an item.<br/><br/>- `name`: name of the attribute.<br/>- `type`: `S` for string, `N` for number or `B` for binary. Defaults to `S`. | <pre>object({<br/>    name = string<br/>    type = optional(string, "S")<br/>  })</pre> | `null` | no |
+| <a name="input_stream"></a> [stream](#input\_stream) | Stream with the changes of the items, or null to have none.<br/><br/>- `view_type`: what a record carries. `KEYS_ONLY`, `NEW_IMAGE` for the item after the change, `OLD_IMAGE` for the item before it, or `NEW_AND_OLD_IMAGES`. Changing it replaces the stream, which gets another ARN. | <pre>object({<br/>    view_type = string<br/>  })</pre> | `null` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | Tags of the table. | `map(string)` | `{}` | no |
 
 ## Outputs
 
 | Name | Description |
-|------|-------------|
-| <a name="output_stream_arn"></a> [stream\_arn](#output\_stream\_arn) | ARN of the DynamoDB table stream. |
-| <a name="output_table_arn"></a> [table\_arn](#output\_table\_arn) | ARN of the DynamoDB table. |
-| <a name="output_table_id"></a> [table\_id](#output\_table\_id) | ID of the DynamoDB table. |
-| <a name="output_table_name"></a> [table\_name](#output\_table\_name) | Name of the DynamoDB table. |
+| ---- | ----------- |
+| <a name="output_arn"></a> [arn](#output\_arn) | Table ARN. |
+| <a name="output_id"></a> [id](#output\_id) | Table ID, which is the table name. |
+| <a name="output_name"></a> [name](#output\_name) | Table name. |
+| <a name="output_stream_arn"></a> [stream\_arn](#output\_stream\_arn) | Stream ARN, or null when there is none. |
 
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.0` (2026-12-24)
+
+- :twisted_rightwards_arrows:**[PR #156](https://github.com/ThiagoPanini/tfbox/pull/156)** - feat: reconstrói o tfbox como biblioteca de módulos com entrega por agentes
+- refactor(dynamodb-table): move o módulo para modules/aws/dynamodb-table<br><br>O endereço do módulo no Git e as tags não mudam.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+- feat(dynamodb-table)!: reconstrói a tabela, com chaves, capacidade e stream em objetos<br><br>O tipo de cada chave é declarado junto do nome dela, e a lista de atributos deixa de existir. A capacidade provisionada passa a receber as unidades de leitura e escrita, que antes não havia como informar.<br><br>Variáveis que mudaram:<br>- `hash_key`, `range_key` e `attributes`: `partition_key` e `sort_key`, com `name` e `type`<br>- `billing_mode`: `provisioned_capacity`, em que `null` é o pagamento por requisição<br>- `stream_enabled` e `stream_view_type`: `stream`<br><br>Os outputs passam a ser `name`, `arn`, `id` e `stream_arn`, que vale `null` sem stream. O módulo exige Terraform 1.15 e provider AWS 6.0.<br><br>Atualizar a partir da 0.x mantém a tabela, desde que o nome dela e as chaves não mudem.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:ThiagoPanini/tfbox#156 -->
 
 ## `v0.4.0` (2025-09-10)
 

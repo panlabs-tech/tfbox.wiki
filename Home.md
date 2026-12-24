@@ -7,12 +7,12 @@ providing an overview of their functionality and the latest versions.
 
 | Module Name | Latest Version |
 | -- | -- |
-| [aws/dynamodb-table](/panlabs-tech/tfbox/wiki/aws∕dynamodb‒table) | v0.4.0 |
-| [aws/iam-role](/panlabs-tech/tfbox/wiki/aws∕iam‒role) | v0.3.0 |
-| [aws/lambda-function](/panlabs-tech/tfbox/wiki/aws∕lambda‒function) | v0.7.0 |
-| [aws/lambda-layer](/panlabs-tech/tfbox/wiki/aws∕lambda‒layer) | v0.6.0 |
-| [aws/sns-topic](/panlabs-tech/tfbox/wiki/aws∕sns‒topic) | v0.0.1 |
-| [aws/sqs-queue](/panlabs-tech/tfbox/wiki/aws∕sqs‒queue) | v0.2.0 |
+| [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v1.0.0 |
+| [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v1.0.0 |
+| [aws/lambda-function](/ThiagoPanini/tfbox/wiki/aws∕lambda‒function) | v1.0.0 |
+| [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v1.0.0 |
+| [aws/sns-topic](/ThiagoPanini/tfbox/wiki/aws∕sns‒topic) | v1.0.0 |
+| [aws/sqs-queue](/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue) | v1.0.0 |
 
 ## How to Use
 
@@ -21,7 +21,7 @@ usage and examples, refer to the documentation links provided in the table.
 
 ## Contributing
 If you would like to contribute to these modules or report issues, please visit the 
-[GitHub Repository](https://github.com/panlabs-tech/tfbox) for more information.
+[GitHub Repository](https://github.com/ThiagoPanini/tfbox) for more information.
 
 ---
 
