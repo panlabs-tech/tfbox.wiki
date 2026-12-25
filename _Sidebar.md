@@ -37,6 +37,20 @@
   </li>
   <li>
     <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service"><b>aws/ecs-service</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#changelog">Changelog</a>
+          <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v100-2026-12-25">v1.0.0 (2026-12-25)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
       <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role"><b>aws/iam-role</b></a></summary>
       <ul>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕iam‒role#usage">Usage</a></li>

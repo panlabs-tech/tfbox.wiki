@@ -9,6 +9,7 @@ providing an overview of their functionality and the latest versions.
 | -- | -- |
 | [aws/dynamodb-table](/ThiagoPanini/tfbox/wiki/aws∕dynamodb‒table) | v1.0.0 |
 | [aws/ecs-cluster](/ThiagoPanini/tfbox/wiki/aws∕ecs‒cluster) | v1.0.0 |
+| [aws/ecs-service](/ThiagoPanini/tfbox/wiki/aws∕ecs‒service) | v1.0.0 |
 | [aws/iam-role](/ThiagoPanini/tfbox/wiki/aws∕iam‒role) | v1.0.0 |
 | [aws/lambda-function](/ThiagoPanini/tfbox/wiki/aws∕lambda‒function) | v1.0.0 |
 | [aws/lambda-layer](/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer) | v1.0.0 |
