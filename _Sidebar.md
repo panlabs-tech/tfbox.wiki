@@ -43,6 +43,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#changelog">Changelog</a>
           <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v110-2026-12-26">v1.1.0 (2026-12-26)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v100-2026-12-25">v1.0.0 (2026-12-25)</a></li>
           </ul>
         </li>
@@ -98,6 +99,20 @@
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v050-2025-09-10">v0.5.0 (2025-09-10)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v040-2025-08-10">v0.4.0 (2025-08-10)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕lambda‒layer#v030-2025-08-05">v0.3.0 (2025-08-05)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </details>
+  </li>
+  <li>
+    <details>
+      <summary><a href="/ThiagoPanini/tfbox/wiki/aws∕load‒balancer"><b>aws/load-balancer</b></a></summary>
+      <ul>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕load‒balancer#usage">Usage</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕load‒balancer#attributes">Attributes</a></li>
+        <li><a href="/ThiagoPanini/tfbox/wiki/aws∕load‒balancer#changelog">Changelog</a>
+          <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕load‒balancer#v100-2026-12-26">v1.0.0 (2026-12-26)</a></li>
           </ul>
         </li>
       </ul>
