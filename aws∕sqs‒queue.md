@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_sqs_queue" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v1.0.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/sqs-queue/v1.0.1"
 
   # See inputs below for additional required parameters
 }
@@ -80,6 +80,13 @@ of this module.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.0.1` (2026-12-26)
+
+- :twisted_rightwards_arrows:**[PR #199](https://github.com/ThiagoPanini/tfbox/pull/199)** - ci: aplica a retrospectiva do load-balancer e recusa atributo nulo na escala do ecs-service
+- refactor(sqs-queue): move para locals.tf o sufixo que dois arquivos usam<br><br>O sufixo `.fifo` é usado no nome das filas e na validação de `name`. Só a organização do código muda: nenhum recurso, variável ou output é alterado.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:ThiagoPanini/tfbox#199 -->
 
 ## `v1.0.0` (2026-12-24)
 

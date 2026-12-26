@@ -43,6 +43,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#changelog">Changelog</a>
           <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v111-2026-12-26">v1.1.1 (2026-12-26)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v110-2026-12-26">v1.1.0 (2026-12-26)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕ecs‒service#v100-2026-12-25">v1.0.0 (2026-12-25)</a></li>
           </ul>
@@ -126,6 +127,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#changelog">Changelog</a>
           <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#v101-2026-12-26">v1.0.1 (2026-12-26)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#v100-2026-12-24">v1.0.0 (2026-12-24)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sns‒topic#v001-2025-08-02">v0.0.1 (2025-08-02)</a></li>
           </ul>
@@ -141,6 +143,7 @@
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#attributes">Attributes</a></li>
         <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#changelog">Changelog</a>
           <ul>
+               <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v101-2026-12-26">v1.0.1 (2026-12-26)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v100-2026-12-24">v1.0.0 (2026-12-24)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v020-2025-07-29">v0.2.0 (2025-07-29)</a></li>
                <li><a href="/ThiagoPanini/tfbox/wiki/aws∕sqs‒queue#v010-2025-07-21">v0.1.0 (2025-07-21)</a></li>

@@ -4,7 +4,7 @@ To use this module in your Terraform, refer to the below module example:
 
 ```hcl
 module "aws_ecs_service" {
-  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/ecs-service/v1.1.0"
+  source = "git::https://github.com/ThiagoPanini/tfbox.git?ref=aws/ecs-service/v1.1.1"
 
   # See inputs below for additional required parameters
 }
@@ -263,6 +263,14 @@ Logs use it.
 <!-- END_TF_DOCS -->
 
 # Changelog
+
+## `v1.1.1` (2026-12-26)
+
+- :twisted_rightwards_arrows:**[PR #199](https://github.com/ThiagoPanini/tfbox/pull/199)** - ci: aplica a retrospectiva do load-balancer e recusa atributo nulo na escala do ecs-service
+- fix(ecs-service): recusa atributo nulo na escala pela fila<br><br>Em `autoscaling`, um valor nulo em `queue.name`, `queue.backlog_per_task`,<br>`queue_steps.name`, `queue_steps.scale_out` ou num degrau dele passava pelas<br>validações, e o `plan` parava num erro genérico do provider. Agora a mensagem<br>diz o atributo e o que ele aceita. O nulo costuma vir de um output ou de uma<br>variável que ficou sem valor.<br><br>Nenhuma configuração que já funcionava muda.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+- refactor(ecs-service): põe cada valor local no arquivo que o usa<br><br>O `container.tf` só tinha valores locais, todos do contêiner que o `task.tf` monta, e passa a fazer parte dele. Só a organização do código muda: nenhum recurso, variável ou output é alterado.<br><br>Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+
+<!-- techpivot/terraform-module-releaser:release-pr:1:ThiagoPanini/tfbox#199 -->
 
 ## `v1.1.0` (2026-12-26)
 
